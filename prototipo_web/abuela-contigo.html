@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abuela Contigo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#fff0f6;--card:#ffffff;--pri:#d6336c;--pri2:#f06595;--soft:#ffd9e8;--text:#4a1f33;--mut:#8a5a70;--ok:#2f9e6f;--bar:rgba(255,240,246,.92);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1220;--card:#3a1a2d;--pri:#ff7eb3;--pri2:#ff9cc6;--soft:#5a2842;--text:#ffe8f1;--mut:#e0a9c2;--ok:#5fd4a0;--bar:rgba(42,18,32,.92);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1220;--card:#3a1a2d;--pri:#ff7eb3;--pri2:#ff9cc6;--soft:#5a2842;--text:#ffe8f1;--mut:#e0a9c2;--ok:#5fd4a0;--bar:rgba(42,18,32,.92);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:600 18px/1.45 Nunito,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+#app{max-width:480px;margin:0 auto;padding:0 16px 110px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bar);backdrop-filter:blur(8px);padding:14px 0 10px;display:flex;align-items:center;gap:10px}
+header h1{font-size:22px;margin:0;flex:1;color:var(--pri);font-weight:800}
+.back{border:0;background:var(--soft);color:var(--pri);border-radius:50%;width:42px;height:42px;font-size:22px;font-weight:800}
+.hero{background:linear-gradient(135deg,var(--pri2),var(--pri));color:#fff;border-radius:28px;padding:22px;margin:6px 0 16px;box-shadow:0 10px 24px rgba(214,51,108,.25)}
+.hero h2{margin:0 0 4px;font-size:26px;font-weight:800}.hero p{margin:0;opacity:.95}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:2px solid var(--soft);border-radius:24px;padding:18px 10px;text-align:center;font:800 17px Nunito,sans-serif;color:var(--text)}
+.tile span{display:block;font-size:38px;margin-bottom:4px}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:0 0 12px;border:2px solid var(--soft);display:flex;gap:12px;align-items:center}
+.card .b{flex:1}.card h3{margin:0;font-size:19px;font-weight:800}.card small{color:var(--mut);font-size:15px;font-weight:600}
+.ico{font-size:30px;background:var(--soft);border-radius:16px;width:52px;height:52px;display:grid;place-items:center;flex:none}
+label{display:block;margin:10px 0 4px;color:var(--mut);font-size:15px}
+input,select{width:100%;padding:13px 14px;border-radius:16px;border:2px solid var(--soft);background:var(--card);color:var(--text);font:600 18px Nunito,sans-serif}
+input:focus,select:focus{outline:3px solid var(--pri2);border-color:var(--pri)}
+.btn{border:0;border-radius:18px;padding:14px 18px;font:800 18px Nunito,sans-serif;background:var(--pri);color:#fff;width:100%;margin-top:12px}
+.btn.alt{background:var(--soft);color:var(--pri)}
+.x{border:0;background:var(--soft);color:var(--pri);border-radius:12px;width:40px;height:40px;font-size:18px;font-weight:800}
+.call{background:var(--ok);color:#fff;text-decoration:none;border-radius:14px;padding:10px 14px;font-weight:800}
+.form{background:var(--card);border-radius:22px;padding:6px 16px 16px;border:2px dashed var(--pri2);margin-top:16px}
+.form h3{margin:12px 0 0;color:var(--pri)}
+.empty{text-align:center;color:var(--mut);padding:24px}
+.big{font-size:64px;font-weight:800;color:var(--pri);line-height:1}
+.wx{text-align:center;background:var(--card);border-radius:28px;padding:24px;border:2px solid var(--soft);margin-top:14px}
+.wx .e{font-size:70px}.tip{background:var(--soft);border-radius:18px;padding:12px;margin-top:14px;color:var(--text)}
+.spin{width:44px;height:44px;border:5px solid var(--soft);border-top-color:var(--pri);border-radius:50%;margin:20px auto;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+ol{padding-left:22px}ol li{margin-bottom:8px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bar);backdrop-filter:blur(8px);border-top:2px solid var(--soft);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav div{max-width:480px;margin:0 auto;display:flex;gap:4px}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:800 12px Nunito,sans-serif;padding:6px 0;border-radius:16px}
+nav button span{display:block;font-size:24px}
+nav button.on{background:var(--soft);color:var(--pri)}
+.tag{display:inline-block;background:var(--ok);color:#fff;border-radius:10px;padding:2px 10px;font-size:13px;margin-left:6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav><div id="nav"></div></nav>
+<script>
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var meds=load('ac_meds',[{n:'Losartán',d:'50 mg',h:'08:00'}]);
+var cons=load('ac_con',[{n:'Laura',t:'3001234567',p:'Hija'}]);
+var done=load('ac_done',[]);
+var ex=null, wxState='ok', city='Bogotá';
+var TABS=[['inicio','🏡','Inicio'],['medicinas','💊','Medicinas'],['contactos','📞','Contactos'],['clima','⛅','Clima'],['ejercicio','🧘','Ejercicio']];
+var EJ=[
+{id:0,n:'Giro de hombros',e:'🙆‍♀️',min:3,s:['Siéntate con la espalda recta.','Sube los hombros hacia las orejas.','Gíralos hacia atrás 10 veces, despacio.','Respira profundo al terminar.']},
+{id:1,n:'Caminata suave',e:'🚶‍♀️',min:10,s:['Usa zapatos cómodos.','Camina a paso tranquilo.','Mantén la cabeza arriba y respira por la nariz.','Detente si te sientes cansada.']},
+{id:2,n:'Estiramiento de brazos',e:'🤸‍♀️',min:5,s:['Estira un brazo al frente.','Con la otra mano llévalo suave hacia el pecho.','Sostén 15 segundos y cambia de brazo.']},
+{id:3,n:'Levantar talones',e:'🦶',min:4,s:['Apóyate en el respaldo de una silla.','Sube sobre las puntas de los pies.','Baja despacio. Repite 10 veces.']}];
+var WX={'Bogotá':{t:14,e:'☁️',d:'Nublado',v:12,h:78,tip:'Hace frío: lleva un abrigo si sales.'},
+'Medellín':{t:24,e:'⛅',d:'Parcialmente nublado',v:8,h:65,tip:'Clima agradable para una caminata corta.'},
+'Cali':{t:29,e:'☀️',d:'Soleado',v:10,h:60,tip:'Toma agua y usa sombrero si sales al sol.'},
+'Barranquilla':{t:32,e:'🌤️',d:'Cálido y soleado',v:18,h:70,tip:'Mucho calor: sal temprano y mantente hidratada.'}};
+function go(v){location.hash=v}
+function view(){return (location.hash||'#inicio').slice(1)}
+function head(t,back){return '<header>'+(back?'<button class="back" onclick="ex=null;render()">‹</button>':'')+'<h1>'+t+'</h1></header>'}
+function render(){
+ var v=view(),h='';if(!TABS.some(function(t){return t[0]==v}))v='inicio';
+ if(v=='inicio')h=home();else if(v=='medicinas')h=medsV();else if(v=='contactos')h=consV();else if(v=='clima')h=wxV();else h=ex!==null?exDet():exList();
+ document.getElementById('app').innerHTML=h;
+ document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button class="'+(t[0]==v?'on':'')+'" onclick="ex=null;go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('');
+}
+function home(){
+ return head('Abuela Contigo 🌸')+'<div class="hero"><h2>¡Hola, abuela!</h2><p>Aquí tienes todo lo importante de tu día, en un solo lugar.</p></div><div class="grid">'+
+ TABS.slice(1).map(function(t){return '<button class="tile" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('')+
+ '<div class="tile"><span>💗</span>'+meds.length+' medicinas<br>'+cons.length+' contactos</div></div>'+
+ '<p class="empty">Esta app es una ayuda y no reemplaza la atención médica ni a un cuidador.</p>';
+}
+function medsV(){
+ var l=meds.length?meds.map(function(m,i){return '<div class="card"><div class="ico">💊</div><div class="b"><h3>'+esc(m.n)+'</h3><small>'+esc(m.d)+' · ⏰ '+esc(m.h)+'</small></div><button class="x" onclick="delMed('+i+')">✕</button></div>'}).join(''):'<div class="empty">Aún no hay medicinas registradas 🌷</div>';
+ return head('Mis medicinas')+l+'<div class="form"><h3>Agregar medicina</h3><label>Nombre</label><input id="mn" placeholder="Ej: Metformina"><label>Dosis</label><input id="md" placeholder="Ej: 1 tableta"><label>Hora</label><input id="mh" type="time" value="08:00"><button class="btn" onclick="addMed()">Guardar medicina</button></div>';
+}
+function addMed(){var n=mn.value.trim();if(!n){mn.focus();mn.placeholder='Escribe el nombre';return}
+ meds.push({n:n,d:md.value.trim()||'Sin dosis',h:mh.value||'--:--'});meds.sort(function(a,b){return a.h<b.h?-1:1});save('ac_meds',meds);render()}
+function delMed(i){meds.splice(i,1);save('ac_meds',meds);render()}
+function consV(){
+ var l=cons.length?cons.map(function(c,i){return '<div class="card"><div class="ico">💖</div><div class="b"><h3>'+esc(c.n)+'</h3><small>'+esc(c.p)+' · '+esc(c.t)+'</small></div><a class="call" href="tel:'+esc(c.t)+'">Llamar</a><button class="x" onclick="delCon('+i+')">✕</button></div>'}).join(''):'<div class="empty">Aún no hay contactos 🌷</div>';
+ return head('Contactos de emergencia')+l+'<div class="form"><h3>Agregar contacto</h3><label>Nombre</label><input id="cn" placeholder="Ej: Laura"><label>Teléfono</label><input id="ct" type="tel" inputmode="tel" placeholder="Ej: 3001234567"><label>Parentesco</label><input id="cp" placeholder="Ej: Hija"><button class="btn" onclick="addCon()">Guardar contacto</button></div>';
+}
+function addCon(){var n=cn.value.trim(),t=ct.value.trim();if(!n||!/^[0-9+ ]{7,15}$/.test(t)){alert('Escribe un nombre y un teléfono válido (7 a 15 números).');return}
+ cons.push({n:n,t:t,p:cp.value.trim()||'Contacto'});save('ac_con',cons);render()}
+function delCon(i){cons.splice(i,1);save('ac_con',cons);render()}
+function wxV(){
+ var o=Object.keys(WX).map(function(c){return '<option'+(c==city?' selected':'')+'>'+c+'</option>'}).join('');
+ var b='';
+ if(wxState=='load')b='<div class="spin"></div><p class="empty">Consultando el clima…</p>';
+ else if(wxState=='err')b='<div class="wx"><div class="e">😿</div><h3>No pudimos consultar el clima</h3><p>Revisa tu conexión e inténtalo otra vez.</p><button class="btn" onclick="getWx(false)">Reintentar</button></div>';
+ else{var w=WX[city];b='<div class="wx"><div class="e">'+w.e+'</div><div class="big">'+w.t+'°C</div><p>'+w.d+'<br>💨 '+w.v+' km/h · 💧 '+w.h+'%</p><div class="tip">💡 '+w.tip+'</div></div>'}
+ return head('El clima')+'<label>Ciudad</label><select onchange="city=this.value;getWx(false)">'+o+'</select>'+b+'<button class="btn alt" onclick="getWx(true)">Probar estado de error</button><p class="empty">Datos de ejemplo. En la app Flutter vienen de Open-Meteo.</p>';
+}
+function getWx(fail){wxState='load';render();setTimeout(function(){wxState=fail?'err':'ok';render()},800)}
+function exList(){
+ return head('Ejercicios suaves')+EJ.map(function(e){var d=done.indexOf(e.id)>-1;return '<button class="card" style="width:100%;text-align:left;color:inherit;font:inherit" onclick="ex='+e.id+';render()"><div class="ico">'+e.e+'</div><div class="b"><h3>'+e.n+(d?'<span class="tag">hecho</span>':'')+'</h3><small>'+e.min+' minutos</small></div>›</button>'}).join('')+'<p class="empty">Ejercicios hechos: '+done.length+' de '+EJ.length+' 🎉</p>';
+}
+function exDet(){
+ var e=EJ[ex],d=done.indexOf(e.id)>-1;
+ return head(e.n,true)+'<div class="wx"><div class="e">'+e.e+'</div><p>⏱ '+e.min+' minutos</p></div><h3>Paso a paso</h3><ol>'+e.s.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol><button class="btn" onclick="toggleDone('+e.id+')">'+(d?'Quitar de hechos':'Marcar como hecho ✓')+'</button><button class="btn alt" onclick="ex=null;render()">Volver a la lista</button>';
+}
+function toggleDone(id){var i=done.indexOf(id);if(i>-1)done.splice(i,1);else done.push(id);save('ac_done',done);render()}
+window.addEventListener('hashchange',function(){ex=null;render()});
+render();
+</script>
+</body>
+</html>
